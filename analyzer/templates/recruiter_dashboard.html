@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recruiter Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 230px;
+            background: #111827;
+            padding: 30px 20px;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            color: #22c55e;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            padding: 8px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            background: white;
+            color: #111827;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 26px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>HireHub</h2>
+
+    <!-- ✅ WORKING LINKS -->
+    <a href="{% url 'recruiter_dashboard' %}">Dashboard</a>
+    <a href="{% url 'post_job' %}">Post Job</a>
+    <a href="{% url 'recruiter_applicants' %}">Applicants</a>
+    <a href="{% url 'recruiter_company' %}">Company</a>
+</div>
+
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="topbar">
+        <h1>Recruiter Dashboard</h1>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+
+
+    <!-- Stats Section -->
+    <div class="stats">
+
+        <div class="card">
+            <h3>Active Jobs</h3>
+            <p>{{ active_jobs_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Applicants</h3>
+            <p>{{ total_applicants_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Shortlisted</h3>
+            <p>{{ shortlisted_count }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

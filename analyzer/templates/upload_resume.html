@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Resume</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #064e3b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            background: #111827;
+            padding: 40px;
+            border-radius: 16px;
+            width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+            padding: 10px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #22c55e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .current {
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Upload Resume</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="resume" required>
+        <br>
+        <button type="submit">Upload</button>
+    </form>
+
+    {% if resume %}
+        <div class="current">
+            Current Resume: 
+            <a href="{{ resume.file.url }}" style="color:#22c55e;">View</a>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

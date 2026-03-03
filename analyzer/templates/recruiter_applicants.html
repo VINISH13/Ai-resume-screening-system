@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants - HireHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #064e3b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            width: 900px;
+            background: #111827;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            color: #22c55e;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #1f2937;
+        }
+
+        .card p {
+            margin: 6px 0;
+        }
+
+        .short-btn {
+            background: #00c853;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .reject-btn {
+            background: #ff1744;
+            padding: 6px 12px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #22c55e;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .empty {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'recruiter_dashboard' %}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Applicants</h1>
+
+    {% if applications %}
+
+        {% for app in applications %}
+        <div class="card">
+
+            <p><strong>Candidate:</strong> {{ app.candidate.email }}</p>
+            <p><strong>Job:</strong> {{ app.job.title }}</p>
+
+            <p>
+                <strong>Match Score:</strong>
+                <span style="
+                color:
+                {% if app.match_score >= 70 %}
+                    #00e676
+                {% elif app.match_score >= 40 %}
+                    #ffea00
+                {% else %}
+                    #ff1744
+                {% endif %};
+                font-weight: bold;">
+                    {{ app.match_score }}%
+                </span>
+            </p>
+
+            <p><strong>Status:</strong> {{ app.status }}</p>
+
+            {% if app.status != "SHORTLISTED" %}
+                <a href="{% url 'shortlist_candidate' app.id %}" class="short-btn">
+                    Shortlist
+                </a>
+            {% endif %}
+
+            {% if app.status != "REJECTED" %}
+                <a href="{% url 'reject_candidate' app.id %}" class="reject-btn">
+                    Reject
+                </a>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <p class="empty">No applicants yet.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

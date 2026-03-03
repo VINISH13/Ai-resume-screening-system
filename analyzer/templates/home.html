@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HireHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f2027;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 60px;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        nav h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #00c6ff;
+            color: black;
+        }
+
+        .btn-light {
+            background: white;
+            color: black;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 120px 20px 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .hero-buttons {
+            margin-top: 40px;
+        }
+
+        .hero-buttons a {
+            padding: 14px 32px;
+            margin: 10px;
+            border-radius: 30px;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 80px 60px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.08);
+            padding: 30px;
+            border-radius: 15px;
+            width: 280px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🚀 HireHub</h2>
+    <div>
+        <a href="{% url 'register' %}" class="btn-primary">Create Account</a>
+        <a href="{% url 'login' %}" class="btn-light">Login</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Smart Resume Screening Platform</h1>
+    <p>AI Powered Hiring • Faster Recruitment • Better Talent Matching</p>
+
+    <div class="hero-buttons">
+        <a href="{% url 'register' %}" class="btn-primary">Get Started</a>
+        <a href="{% url 'login' %}" class="btn-light">I’m a Recruiter</a>
+    </div>
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <h3>📄 Resume Upload</h3>
+        <p>Candidates can upload resumes securely and manage their profile easily.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🤖 AI Screening</h3>
+        <p>Automated resume analysis to shortlist top candidates instantly.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>📊 Recruiter Dashboard</h3>
+        <p>Track applications, filter candidates and manage hiring workflow.</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 HireHub • Smart Hiring Platform
+</footer>
+
+</body>
+</html>
